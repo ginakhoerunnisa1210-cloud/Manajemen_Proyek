@@ -1,0 +1,9 @@
+@extends('layouts.app')
+@section('title','Pengguna')
+@section('page-title','Pengguna')
+@section('content')
+<div class="flex justify-between items-center mb-6"><div><h1 class="text-h1 font-h1">Pengguna</h1><p class="text-body-md text-on-surface-variant">Kelola akun Admin dan Project Manager. Admin dapat ditugaskan ke proyek tertentu.</p></div><a href="{{ route('pengguna.create') }}" class="bg-primary text-on-primary px-5 py-2.5 rounded-lg">+ Tambah Pengguna</a></div>
+<x-table :headers="['Nama','Email','Role','Proyek Admin','Aksi']">
+@forelse($users as $u)<tr><td class="px-4 py-3 font-semibold">{{ $u->name }}</td><td class="px-4 py-3">{{ $u->email }}</td><td class="px-4 py-3">{{ str_replace('_',' ',ucfirst($u->role)) }}</td><td class="px-4 py-3">{{ $u->proyekSebagaiAdmin->pluck('nama')->join(', ') ?: '-' }}</td><td class="px-4 py-3"><div class="flex items-center gap-1.5"><a href="{{ route('pengguna.edit',$u) }}" class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary hover:bg-primary/10 transition-all" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></a>@if(!$u->isOwner() && $u->id!==auth()->id())<form method="POST" action="{{ route('pengguna.destroy',$u) }}" onsubmit="return confirm('Hapus pengguna ini?')">@csrf @method('DELETE')<button class="inline-flex items-center justify-center w-8 h-8 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface-variant hover:border-error hover:text-error hover:bg-error/10 transition-all" title="Hapus"><span class="material-symbols-outlined text-[18px]">delete</span></button></form>@endif</div></td></tr>@empty<tr><td colspan="5" class="px-4 py-10 text-center">Belum ada pengguna.</td></tr>@endforelse
+</x-table><div class="mt-4">{{ $users->links() }}</div>
+@endsection
