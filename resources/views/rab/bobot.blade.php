@@ -29,6 +29,7 @@
         </button>
         @endcan
         @if($minggus->isNotEmpty())
+        @can('export-rab')
         <div class="relative" x-data="{ open: false }">
             <button @click="open = !open" @click.outside="open = false"
                     class="px-4 py-2 border border-outline-variant rounded flex items-center gap-2 hover:bg-surface-container-low transition-colors text-sm">
@@ -47,6 +48,7 @@
                 </a>
             </div>
         </div>
+        @endcan
         @endif
     </div>
 </div>

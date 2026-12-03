@@ -223,7 +223,10 @@ class RabBobotController extends Controller
     // ──────────────────────────────────────────────────────────────────
     public function export(Proyek $proyek)
     {
-        $this->authorize('manage-rab');
+        if (! auth()->user()->can('export-rab')) {
+            return redirect()->route('rab.bobot', $proyek)
+                ->with('error', 'Anda tidak memiliki akses untuk mengunduh file ini.');
+        }
 
         $items    = $proyek->rabItems()->orderBy('kategori')->orderBy('uraian_pekerjaan')->get();
         $totalRab = (float) $items->sum('jumlah');

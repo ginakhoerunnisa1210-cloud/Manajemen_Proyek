@@ -59,7 +59,7 @@ class RabController extends Controller
 
     public function export(Proyek $proyek)
     {
-        $this->authorize('manage-rab');
+        $this->authorize('export-rab');
         $items = $proyek->rabItems()->orderBy('kategori')->get();
 
         $spreadsheet = new Spreadsheet();

@@ -12,6 +12,19 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx as XlsxWriter;
 
 class DokumentasiController extends Controller
 {
+    public function serveFile(string $filename)
+    {
+        // Cari file di public/storage/dokumentasi (path langsung, tidak lewat symlink)
+        $path = public_path('storage/dokumentasi/' . $filename);
+
+        if (! file_exists($path)) {
+            abort(404);
+        }
+
+        $mime = mime_content_type($path) ?: 'application/octet-stream';
+        return response()->file($path, ['Content-Type' => $mime]);
+    }
+
     public function index(Request $request)
     {
         $dokumens = Dokumentasi::with('proyek')

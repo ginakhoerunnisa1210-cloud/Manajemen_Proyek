@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
@@ -193,6 +194,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/', [DokumentasiController::class, 'index'])->name('index');
         Route::get('/export', [DokumentasiController::class, 'export'])->name('export');
         Route::get('/export-pdf', [DokumentasiController::class, 'exportPdf'])->name('export-pdf');
+        Route::get('/file/{filename}', [DokumentasiController::class, 'serveFile'])->name('file')->where('filename', '.+');
         Route::post('/', [DokumentasiController::class, 'store'])->name('store');
         Route::get('/{dokumentasi}/edit', [DokumentasiController::class, 'edit'])->name('edit');
         Route::put('/{dokumentasi}', [DokumentasiController::class, 'update'])->name('update');
@@ -201,6 +203,13 @@ Route::middleware(['auth'])->group(function () {
 
     // Pengguna — Owner only
     Route::resource('pengguna', UserController::class)->except(['show']);
+
+    // Notifikasi (data dari aktivitas yang sudah ada, tanpa tabel khusus)
+    Route::prefix('notifikasi')->name('notifikasi.')->group(function () {
+        Route::get('/', [NotifikasiController::class, 'index'])->name('index');
+        Route::post('/{id}/baca', [NotifikasiController::class, 'baca'])->name('baca');
+        Route::post('/baca-semua', [NotifikasiController::class, 'bacaSemua'])->name('baca-semua');
+    });
 
 
 });

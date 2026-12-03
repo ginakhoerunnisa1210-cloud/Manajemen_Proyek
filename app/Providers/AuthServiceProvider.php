@@ -33,6 +33,9 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('manage-rab', fn ($user) => $user->role === 'project_manager');
         Gate::define('manage-progress', fn ($user) => $user->role === 'project_manager');
 
+        // --- Export/download RAB & Kurva S: PM bisa edit, Owner & PM boleh download ---
+        Gate::define('export-rab', fn ($user) => in_array($user->role, ['owner', 'project_manager']));
+
         // --- Perusahaan/Partner: CRUD milik Owner & Project Manager (keduanya boleh kelola klien/mitra) ---
         Gate::define('manage-perusahaan', fn ($user) => in_array($user->role, ['owner', 'project_manager']));
         Gate::define('view-perusahaan', fn ($user) => in_array($user->role, ['owner', 'project_manager']));

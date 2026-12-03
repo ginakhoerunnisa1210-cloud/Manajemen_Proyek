@@ -88,7 +88,9 @@
 @forelse($dokumens as $d)
 @php
     $filePath = ltrim(str_replace('storage/', '', $d->file_path ?? ''), '/');
-    $fileUrl = asset('storage/' . $filePath);
+    // Ambil hanya nama file untuk serve lewat route controller (bypass symlink)
+    $filename = basename($filePath);
+    $fileUrl = route('dokumentasi.file', $filename);
     $isImage = in_array(strtolower(pathinfo($filePath, PATHINFO_EXTENSION)), ['jpg','jpeg','png','gif','webp','svg']);
 @endphp
 <div class="group relative aspect-square bg-surface-container overflow-hidden rounded-lg">
